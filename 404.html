@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting…</title>
+    <!--
+      REPO-ROOT 404.html for ovaiskhanbaloch1/aqib-online-store-designs.
+      GitHub Pages only honours a 404.html at the SITE ROOT, so this one file
+      is served for every missing path in the repo:
+        - Paths under /aqib-online-store-designs/design-2/ belong to the
+          Design 2 single-page app. Redirect into the app with the route
+          encoded in the spa-github-pages format (?/route&query), keeping the
+          2 base path segments; the restore script in design-2/index.html
+          turns it back into the real URL before the app boots. Any original
+          query string and hash are preserved.
+        - Any other missing path goes to the designs index home
+          (/aqib-online-store-designs/).
+      Dependency-free and instant: location.replace leaves no history entry.
+      NOTE: this file is staged as ROOT-404.html and must be pushed to the
+      repo ROOT as "404.html" — it never replaces the root index.html.
+    -->
+    <script type="text/javascript">
+      (function () {
+        var l = window.location;
+        var origin = l.protocol + "//" + l.hostname + (l.port ? ":" + l.port : "");
+        var APP = "/aqib-online-store-designs/design-2";
+        if (l.pathname === APP || l.pathname.indexOf(APP + "/") === 0) {
+          var pathSegmentsToKeep = 2;
+          l.replace(
+            origin +
+              l.pathname.split("/").slice(0, 1 + pathSegmentsToKeep).join("/") +
+              "/?/" +
+              l.pathname
+                .slice(1)
+                .split("/")
+                .slice(pathSegmentsToKeep)
+                .join("/")
+                .replace(/&/g, "~and~") +
+              (l.search ? "&" + l.search.slice(1).replace(/&/g, "~and~") : "") +
+              l.hash
+          );
+        } else {
+          l.replace(origin + "/aqib-online-store-designs/");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Redirecting…</p>
+  </body>
+</html>
